@@ -1,7 +1,11 @@
 .env
 .vscode
-.lowdefy
 *.py[cod]
 __pycache__
 .mypy_cache
 .ipynb_checkpoints
+
+/.quarto/
+/_site/
+
+**/*.quarto_ipynb

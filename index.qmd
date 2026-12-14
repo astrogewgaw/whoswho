@@ -1,0 +1,49 @@
+---
+pagetitle: "Who's Who in Astrochemistry"
+---
+
+![](https://raw.githubusercontent.com/astrogewgaw/logos/main/rasters/whoswho.png){.header-image fig-alt="Who's Who header image"}
+
+## A list 📝 of astrochemists 🧪 from across the globe 🌏 ! {.centered .unnumbered}
+
+```{ojs}
+//| echo: false
+db = FileAttachment("data/whoswho.csv").csv({ typed: false })
+has = (v) => v != null && String(v).trim() !== ""
+stats = ({
+  count: db.length,
+  contactable: db.filter((r) => has(r.Email) || has(r.Twitter)).length,
+  tweeters: db.filter((r) => has(r.Twitter)).length,
+})
+html`<div class="stats">
+  <div class="stat"><div class="value">${stats.count}</div>Astrochemists</div>
+  <div class="stat"><div class="value">${stats.contactable}</div>Contactable</div>
+  <div class="stat"><div class="value">${stats.tweeters}</div>On Twitter</div>
+</div>`
+```
+
+**Astrochemistry** is the study of molecules in space. It is a highly
+interdisciplinary field, since it exists at the intersection of chemistry,
+physics and astronomy. Thus, finding people who are actively pursuing
+astrochemical research in an institution is never easy. This is where the
+**Who's Who** project comes in: it is an open-source, version-controlled, and
+community-maintained contact list of astrochemists from across the globe. Its
+purpose is simple: to help people connect with the astrochemical community,
+and to help this community connect with itself as well. I hope that this
+project helps students enter this field with help/guidance, fosters fruitful
+collaborations, and allows us to connect more with one another.
+
+This project cannot achieve any of its goals without support from many
+communities, whether it is the students desperately looking for guidance, the
+open-source community, or the astrochemical community. If you want to check
+out the source code, you can do so [**here**][repo]. If you see a bug, or have
+a feature you would like to request, drop in the [**issues**][issues] and we
+can talk! If you are an astrochemist, and you do not see your name or the name
+of a friend/collaborator on the [**list**](data.qmd), feel free to submit an
+edit via the [**form**](edits.qmd). You can also submit an edit if someone's
+contact details are wrong or have changed, or if you see a spelling mistake
+lurking around somewhere. All submissions are reviewed by actual human beings
+before being added to the list.
+
+[repo]: https://github.com/astrogewgaw/whoswho
+[issues]: https://github.com/astrogewgaw/whoswho/issues

@@ -1,0 +1,39 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - data.qmd
+    - edits.qmd
+    - globe.qmd
+  resources:
+    - data/whoswho.csv
+    - CNAME
+
+website:
+  title: "Who's Who in Astrochemistry"
+  description: "A list of astrochemists from across the globe!"
+  site-url: https://whoswho.astrogewgaw.com
+  repo-url: https://github.com/astrogewgaw/whoswho
+  repo-actions: [issue]
+  navbar:
+    left:
+      - href: index.qmd
+        text: About
+      - href: data.qmd
+        text: Data
+      - href: edits.qmd
+        text: Edits
+      - href: globe.qmd
+        text: Globe
+    right:
+      - icon: github
+        href: https://github.com/astrogewgaw/whoswho
+  page-footer:
+    center: "Copyright &#xa9; 2021&ndash;2026 Ujjwal Panda"
+
+format:
+  html:
+    theme: [darkly, styles.scss]
+    toc: false
+    title-block-banner: false

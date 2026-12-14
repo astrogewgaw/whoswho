@@ -1,0 +1,70 @@
+/*-- scss:defaults --*/
+
+@import url("https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Fredoka+One&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+
+$body-bg: #000000;
+$body-color: #ffffff;
+$navbar-bg: #000000;
+$footer-bg: #000000;
+
+$font-family-sans-serif: "Space Mono", monospace;
+$font-family-monospace: "Space Mono", monospace;
+$headings-font-family: "Fredoka One", sans-serif;
+
+/*-- scss:rules --*/
+
+h1.title {
+  font-family: "Bungee Shade", cursive;
+  text-align: center;
+}
+
+.quarto-title-block .quarto-title {
+  text-align: center;
+}
+
+.navbar,
+.navbar-nav .nav-link {
+  font-family: "Fredoka One", sans-serif;
+}
+
+main p {
+  text-align: justify;
+}
+
+.subtitle-banner,
+.centered {
+  text-align: center !important;
+}
+
+.header-image {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.stats .stat {
+  border: 1px solid #444;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  text-align: center;
+  min-width: 9rem;
+}
+
+.stats .stat .value {
+  font-family: "Fredoka One", sans-serif;
+  font-size: 1.75rem;
+}
+
+.form-embed {
+  width: 100%;
+  min-height: 1400px;
+  border: 0;
+}

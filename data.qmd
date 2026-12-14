@@ -1,0 +1,58 @@
+---
+title: "The Who's Who database"
+---
+
+This is the **Who's Who** database. If you see any contact details that are
+missing, that have changed, or that are simply incorrect, feel free to submit
+an edit via the [**form**](edits.qmd). If you know of any names that are not
+on the list yet, you can submit their name and contact details via the same
+form. All submissions are reviewed by actual human beings, who make changes to
+the list accordingly.
+
+```{ojs}
+//| echo: false
+db = FileAttachment("data/whoswho.csv").csv({ typed: false })
+
+link = (href, text) => {
+  const a = document.createElement("a");
+  a.href = href;
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.textContent = text;
+  return a;
+}
+
+viewof filtered = Inputs.search(db, {
+  placeholder: "Search names, institutions, positions…",
+})
+
+Inputs.table(filtered, {
+  rows: 25,
+  layout: "auto",
+  width: { Name: 220, Institution: 260, Position: 160 },
+  format: {
+    Email: (v) => (v ? link(`mailto:${v}`, v) : ""),
+    Website: (v) => (v ? link(v, v) : ""),
+    Twitter: (v) =>
+      v ? link(`https://twitter.com/${v.replace(/^@/, "")}`, v) : "",
+  },
+})
+```
+
+```{ojs}
+//| echo: false
+download = {
+  const cols = db.columns;
+  const esc = (v) => {
+    const s = v == null ? "" : String(v);
+    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  const text = [cols.join(","), ...filtered.map((r) => cols.map((c) => esc(r[c])).join(","))].join("\n");
+  const url = URL.createObjectURL(new Blob([text], { type: "text/csv" }));
+  invalidation.then(() => URL.revokeObjectURL(url));
+  return html`<p class="centered">
+    <a class="btn btn-primary" href="data/whoswho.csv" download="whoswho.csv">Download full list as CSV</a>
+    <a class="btn btn-outline-light" href="${url}" download="whoswho-filtered.csv">Download ${filtered.length} shown rows</a>
+  </p>`;
+}
+```

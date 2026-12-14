@@ -1,0 +1,32 @@
+name: Publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # Pushes made with GITHUB_TOKEN don't trigger other workflows,
+  # so re-publish explicitly after the yearly data update.
+  workflow_run:
+    workflows: [Update]
+    types: [completed]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository.
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Quarto.
+        uses: quarto-dev/quarto-actions/setup@v2
+      - name: Render and publish to GitHub Pages.
+        uses: quarto-dev/quarto-actions/publish@v2
+        with:
+          target: gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
