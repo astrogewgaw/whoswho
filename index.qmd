@@ -2,7 +2,7 @@
 pagetitle: "Who's Who in Astrochemistry"
 ---
 
-![](https://raw.githubusercontent.com/astrogewgaw/logos/main/rasters/whoswho.png){.header-image fig-alt="Who's Who header image"}
+![](https://raw.githubusercontent.com/astrogewgaw/logos/main/whoswho/whoswho.png){.header-image fig-alt="Who's Who header image"}
 
 ## A list 📝 of astrochemists 🧪 from across the globe 🌏 ! {.centered .unnumbered}
 
