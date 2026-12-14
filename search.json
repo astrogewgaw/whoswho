@@ -1,0 +1,30 @@
+[
+  {
+    "objectID": "globe.html",
+    "href": "globe.html",
+    "title": "The Astrochemists’ World Map",
+    "section": "",
+    "text": "This is still a work in progress."
+  },
+  {
+    "objectID": "data.html",
+    "href": "data.html",
+    "title": "The Who’s Who database",
+    "section": "",
+    "text": "This is the Who’s Who database. If you see any contact details that are missing, that have changed, or that are simply incorrect, feel free to submit an edit via the form. If you know of any names that are not on the list yet, you can submit their name and contact details via the same form. All submissions are reviewed by actual human beings, who make changes to the list accordingly.\n\ndb = FileAttachment(\"data/whoswho.csv\").csv({ typed: false })\n\nlink = (href, text) =&gt; {\n  const a = document.createElement(\"a\");\n  a.href = href;\n  a.target = \"_blank\";\n  a.rel = \"noopener\";\n  a.textContent = text;\n  return a;\n}\n\nviewof filtered = Inputs.search(db, {\n  placeholder: \"Search names, institutions, positions…\",\n})\n\nInputs.table(filtered, {\n  rows: 25,\n  layout: \"auto\",\n  width: { Name: 220, Institution: 260, Position: 160 },\n  format: {\n    Email: (v) =&gt; (v ? link(`mailto:${v}`, v) : \"\"),\n    Website: (v) =&gt; (v ? link(v, v) : \"\"),\n    Twitter: (v) =&gt;\n      v ? link(`https://twitter.com/${v.replace(/^@/, \"\")}`, v) : \"\",\n  },\n})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ndownload = {\n  const cols = db.columns;\n  const esc = (v) =&gt; {\n    const s = v == null ? \"\" : String(v);\n    return /[\",\\n]/.test(s) ? `\"${s.replace(/\"/g, '\"\"')}\"` : s;\n  };\n  const text = [cols.join(\",\"), ...filtered.map((r) =&gt; cols.map((c) =&gt; esc(r[c])).join(\",\"))].join(\"\\n\");\n  const url = URL.createObjectURL(new Blob([text], { type: \"text/csv\" }));\n  invalidation.then(() =&gt; URL.revokeObjectURL(url));\n  return html`&lt;p class=\"centered\"&gt;\n    &lt;a class=\"btn btn-primary\" href=\"data/whoswho.csv\" download=\"whoswho.csv\"&gt;Download full list as CSV&lt;/a&gt;\n    &lt;a class=\"btn btn-outline-light\" href=\"${url}\" download=\"whoswho-filtered.csv\"&gt;Download ${filtered.length} shown rows&lt;/a&gt;\n  &lt;/p&gt;`;\n}"
+  },
+  {
+    "objectID": "index.html#a-list-of-astrochemists-from-across-the-globe",
+    "href": "index.html#a-list-of-astrochemists-from-across-the-globe",
+    "title": "Who's Who in Astrochemistry",
+    "section": "A list 📝 of astrochemists 🧪 from across the globe 🌏 !",
+    "text": "A list 📝 of astrochemists 🧪 from across the globe 🌏 !\n\ndb = FileAttachment(\"data/whoswho.csv\").csv({ typed: false })\nhas = (v) =&gt; v != null && String(v).trim() !== \"\"\nstats = ({\n  count: db.length,\n  contactable: db.filter((r) =&gt; has(r.Email) || has(r.Twitter)).length,\n  tweeters: db.filter((r) =&gt; has(r.Twitter)).length,\n})\nhtml`&lt;div class=\"stats\"&gt;\n  &lt;div class=\"stat\"&gt;&lt;div class=\"value\"&gt;${stats.count}&lt;/div&gt;Astrochemists&lt;/div&gt;\n  &lt;div class=\"stat\"&gt;&lt;div class=\"value\"&gt;${stats.contactable}&lt;/div&gt;Contactable&lt;/div&gt;\n  &lt;div class=\"stat\"&gt;&lt;div class=\"value\"&gt;${stats.tweeters}&lt;/div&gt;On Twitter&lt;/div&gt;\n&lt;/div&gt;`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAstrochemistry is the study of molecules in space. It is a highly interdisciplinary field, since it exists at the intersection of chemistry, physics and astronomy. Thus, finding people who are actively pursuing astrochemical research in an institution is never easy. This is where the Who’s Who project comes in: it is an open-source, version-controlled, and community-maintained contact list of astrochemists from across the globe. Its purpose is simple: to help people connect with the astrochemical community, and to help this community connect with itself as well. I hope that this project helps students enter this field with help/guidance, fosters fruitful collaborations, and allows us to connect more with one another.\nThis project cannot achieve any of its goals without support from many communities, whether it is the students desperately looking for guidance, the open-source community, or the astrochemical community. If you want to check out the source code, you can do so here. If you see a bug, or have a feature you would like to request, drop in the issues and we can talk! If you are an astrochemist, and you do not see your name or the name of a friend/collaborator on the list, feel free to submit an edit via the form. You can also submit an edit if someone’s contact details are wrong or have changed, or if you see a spelling mistake lurking around somewhere. All submissions are reviewed by actual human beings before being added to the list."
+  },
+  {
+    "objectID": "edits.html",
+    "href": "edits.html",
+    "title": "Submit edits to Who’s Who",
+    "section": "",
+    "text": "If you saw any contact details in the list that were missing or incorrect, or if you know of astrochemists who haven’t been added to this list yet, then you are in the right place! Fill in the form below, and submit an edit to the list. Except for the name, all fields are optional. That is intentional. While this list aims for complete data coverage, it cannot do anything about human memory. You may not remember all of the details below, whether they are your own, or somebody else’s. Thus, the human beings behind this list, such as myself, take responsibility for tracking down each name on this list and filling in the fields that are missing.\nPS: If you can fill in all the fields, great! You have really helped us out!\n\n\nLoading…"
+  }
+]
